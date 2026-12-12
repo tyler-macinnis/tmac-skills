@@ -1,50 +1,45 @@
 ---
+name: plugin-updates
 description: Check installed Claude Code plugins and skills for updates, explain what changed, and offer to update them
 argument-hint: "[plugin name]"
+disable-model-invocation: true
+allowed-tools:
+  - Bash(bash "${CLAUDE_SKILL_DIR}/check.sh" *)
 ---
 
 Check my installed Claude Code plugins and skills for updates, tell me what changed, and offer to update them. Nothing changes until I say which ones to update.
 
-Scope: "$ARGUMENTS". If empty, check everything installed. Otherwise check only plugins whose name contains it.
+Scope: "$ARGUMENTS". Empty means everything installed. Otherwise only plugins whose name contains it, with no standalone skills or leftovers.
 
-On Windows Git Bash, set `MSYS_NO_PATHCONV=1` before any `git show <ref>:<path>`, or the path gets mangled.
+## 1. Check
 
-## 1. Inventory
+Read `~/.claude/plugins/installed_plugins.json` and `~/.claude/plugins/known_marketplaces.json`. Then run `check.sh`, next to this file, once with the Bash tool, giving it three arguments for each `name@marketplace` plugin:
 
-- Plugins: read `~/.claude/plugins/installed_plugins.json`. For each `name@marketplace` entry take `version`, `gitCommitSha`, `installPath`, `scope` and `entryDeclarations.relativeSource` (the plugin's folder inside its marketplace repo, `./` if missing).
-- Marketplaces: read `~/.claude/plugins/known_marketplaces.json` for each one's `installLocation` and source repo.
-- Standalone skills: every folder in `~/.claude/skills/` that is its own git clone (has a `.git`). Skip `~/.claude/skills/synced/`: the Claude app syncs those itself.
+1. its marketplace name, or the marketplace's `installLocation` when that is not `~/.claude/plugins/marketplaces/<marketplace>`
+2. its `gitCommitSha`, or `HEAD` if it has none
+3. its folder inside the marketplace repo: `relativeSource` from `entryDeclarations`. A fresh install has none: then use the plugin's `source` path in the marketplace's `.claude-plugin/marketplace.json`, or `./`.
 
-## 2. Check, without changing anything
+```bash
+bash "${CLAUDE_SKILL_DIR}/check.sh" ponytail 4b36f09c2754e7663f93afe1ee8b79b684e59356 ./ gitdiagram 0a1b2c3d4e5f60718293a4b5c6d7e8f901234567 ./plugins/gitdiagram
+```
 
-Only fetch. Never pull, reset or check out in this step.
+The script only fetches: no pull, reset or checkout. It adds the standalone skills itself (the git clones in `~/.claude/skills/`) and ends with the list of plugin cache folders. For each plugin or skill it prints `fetch failed`, or else the remote `version` line, the number of new commits in the plugin's folder since the installed commit, those commits, and the top of the changelog. When the plugin has no `version` of its own it prints the marketplace file instead: look for the plugin's entry there.
 
-For each marketplace folder, run `git fetch --quiet origin` and resolve the remote head as `origin/HEAD`, falling back to `origin/main`. If a fetch fails, note it and move on.
+Each plugin's status:
 
-For each plugin:
+- `update`: the remote version is higher than the installed one.
+- `new commits, same version`: `claude plugin update` may say it's already up to date, and only a reinstall picks them up.
+- `up to date`: no new commits.
+- A plugin with no version anywhere is installed by commit (its installed `version` is a short SHA): any new commits make it an `update`.
 
-- **Remote version:** the first `version` found in `<relativeSource>/.claude-plugin/plugin.json`, then `<relativeSource>/plugin.json`, then this plugin's entry in `.claude-plugin/marketplace.json`, all read at the remote head with `git show`.
-- **New commits:** `git log --no-merges --format='%cs %s' <gitCommitSha>..<remote head> -- <relativeSource>`. Limiting it to the plugin's folder matters in monorepo marketplaces. If `gitCommitSha` is missing from the clone, compare against the clone's `HEAD`.
-- **Status:**
-  - `update`: the remote version is higher than the installed one.
-  - `new commits, same version`: commits exist but the version didn't change. `claude plugin update` may say it's already up to date, and only a reinstall picks them up.
-  - `up to date`: no new commits.
-  - A plugin with no version anywhere is installed by commit (its installed `version` is a short SHA). Judge it by new commits alone, and show `<short sha> (+N commits)` as available.
-
-For each standalone skill clone: `git fetch`, then count and list `HEAD..@{u}`.
-
-Also look for leftovers, report only:
+Also find leftovers:
 
 - marketplaces that no installed plugin comes from
-- folders in `~/.claude/plugins/cache/<marketplace>/` that don't match an installed plugin's `installPath`. An older version folder next to the current one is only a leftover after Claude Code has restarted since the update, because a running session may still load from it.
+- cache folders in the script's list that are no installed plugin's `installPath`. An older version next to the current one is only a leftover once Claude Code has restarted since the update, because a running session may still load from it.
 
-## 3. Read what changed
+## 2. Report
 
-For every plugin with an update or new commits, read its commit subjects, and for a version bump the release notes or `CHANGELOG.md` at the remote head if there is one. Summarize in plain words what a user would notice: new skills or commands, behavior changes, fixes. Skip CI, tests, translations and chores unless they're all there is. Call out anything breaking, removed or renamed, and any new hook, since hooks run on every session.
-
-## 4. Report
-
-One table, updates first, then new commits with the same version, then up to date:
+If every plugin is up to date and there is nothing else to list, say so in one line and stop. Otherwise, one table: updates first, then new commits with the same version, then up to date:
 
 ```markdown
 | Plugin | Installed | Available | What changed |
@@ -54,20 +49,22 @@ One table, updates first, then new commits with the same version, then up to dat
 | humanizer | 4.0.0 | up to date | |
 ```
 
-Then list standalone skill updates, leftovers and failed fetches, each in a line. If everything is up to date and there are no leftovers, say so in one line and stop.
+Under Available, a plugin installed by commit reads `<short sha> (+N commits)`. Under What changed, summarize from the commits and notes, in plain words, what a user would notice: new skills or commands, behavior changes, fixes. Skip CI, tests, translations and chores unless they're all there is. Call out anything breaking, removed or renamed, and any new hook, since hooks run on every session.
 
-## 5. Offer to update
+Then list standalone skill updates, leftovers and failed fetches, each in a line.
 
-Ask me with the question tool which to update (multi-select, one option per plugin with something new, plus "None"). Then, for each one I pick:
+## 3. Offer to update
+
+Ask me with the question tool which to update: multi-select, one option per plugin or standalone skill with something new, plus "None", split across questions when they don't fit in one. Then, for each one I pick:
 
 - `update`: `claude plugin marketplace update <marketplace>`, then `claude plugin update <name>@<marketplace> --scope <scope>`.
-- `new commits, same version`: `claude plugin marketplace update <marketplace>`, then `claude plugin update`. If it reports no update, run `claude plugin uninstall <name>@<marketplace> --scope <scope> --keep-data` and `claude plugin install <name>@<marketplace> --scope <scope>`.
+- `new commits, same version`: the same two commands. If the second reports no update, run `claude plugin uninstall <name>@<marketplace> --scope <scope> --keep-data` and `claude plugin install <name>@<marketplace> --scope <scope>`.
 - Standalone skill: `git -C <folder> pull --ff-only`. If it doesn't fast-forward, stop and tell me why instead of forcing it.
 
 If a command asks to confirm a marketplace-declared command, show me that command and wait for my yes. Never pass `-y` or `--accept-command` for me.
 
 Offer leftover cleanup as a separate question, after the updates, naming each folder or marketplace. Remove marketplaces with `claude plugin marketplace remove <name>` and cache folders by deleting them.
 
-## 6. Finish
+## 4. Finish
 
-Re-read `installed_plugins.json` to confirm the new versions. Change no files in the current project and don't commit. Then report in one line what was updated, what failed and why, and that a restart of Claude Code is needed to load the updates.
+Re-read `installed_plugins.json` to confirm the new versions. Then report in one line what was updated, what failed and why, and that a restart of Claude Code is needed to load the updates.

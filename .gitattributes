@@ -1,0 +1,2 @@
+# Windows clones would give the script CRLF line endings, which bash rejects
+*.sh text eol=lf

@@ -1,8 +1,8 @@
 {
   "name": "tmac-skills",
   "displayName": "TMac skills",
-  "version": "1.0.1",
-  "description": "Report every command and skill you can run, and check installed plugins for updates.",
+  "version": "1.1.0",
+  "description": "A collection of Claude Code skills by Tyler MacInnis.",
   "author": {
     "name": "Tyler MacInnis",
     "url": "https://github.com/tyler-macinnis"
