@@ -1,0 +1,16 @@
+{
+  "name": "tyler-macinnis",
+  "owner": {
+    "name": "Tyler MacInnis",
+    "url": "https://github.com/tyler-macinnis"
+  },
+  "description": "Tyler MacInnis's Claude Code skills.",
+  "plugins": [
+    {
+      "name": "tmac-skills",
+      "displayName": "TMac skills",
+      "source": "./",
+      "description": "Report every command and skill you can run, and check installed plugins for updates."
+    }
+  ]
+}

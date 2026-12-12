@@ -1,0 +1,12 @@
+{
+  "name": "tmac-skills",
+  "displayName": "TMac skills",
+  "version": "1.0.1",
+  "description": "Report every command and skill you can run, and check installed plugins for updates.",
+  "author": {
+    "name": "Tyler MacInnis",
+    "url": "https://github.com/tyler-macinnis"
+  },
+  "repository": "https://github.com/tyler-macinnis/tmac-skills",
+  "license": "MIT"
+}
