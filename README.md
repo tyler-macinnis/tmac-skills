@@ -30,19 +30,28 @@ Both skills run a small bundled shell script, so they need git and bash. On Wind
 
 Reports every slash command and skill available in the session, grouped by where it comes from: the project, your user folder, your Claude account, each plugin, and Claude Code itself. A filter keeps only the entries whose name or description contains it. `full` adds what each one does.
 
-In the Claude desktop app the report is a set of collapsible groups with a search box. Elsewhere it is Markdown:
+In the Claude desktop app the report is a set of collapsible groups with a search box. Elsewhere it is Markdown.
+
+<details>
+<summary>Sample report</summary>
 
 ```markdown
-14 commands: This project 1, tmac-skills 2, superpowers 11
+10 commands: humanizer 1, ponytail 7, tmac-skills 2
 
-## This project
+## humanizer
 
-/deploy
+/humanizer:humanizer
+
+## ponytail
+
+/ponytail:ponytail, /ponytail:ponytail-audit, /ponytail:ponytail-debt, /ponytail:ponytail-gain, /ponytail:ponytail-help, /ponytail:ponytail-review, /ponytail:ponytail-task-to-pr (you only)
 
 ## tmac-skills
 
 /tmac-skills:commands (you only), /tmac-skills:plugin-updates (you only)
 ```
+
+</details>
 
 Read only: it changes nothing.
 
@@ -55,13 +64,16 @@ Read only: it changes nothing.
 
 Checks your installed plugins, and the skills you cloned into `~/.claude/skills/`, for updates. A plugin name limits the check to plugins whose name contains it.
 
-```markdown
+<details>
+<summary>Sample report</summary>
+
 | Plugin | Installed | Available | What changed |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | superpowers | 7.0.2 | **7.1.0** | Fewer brainstorming questions, faster small fixes |
 | mattpocock-skills | 1.3.2 | 1.3.2 (+46 commits) | tdd and grilling skill changes; needs a reinstall |
 | humanizer | 4.0.0 | up to date | |
-```
+
+</details>
 
 It also lists leftover marketplaces and cache folders, and offers to remove them.
 
