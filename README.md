@@ -37,7 +37,7 @@ Lists every command and skill you can run, grouped by where it comes from, inclu
 
 Shows what changed in each installed plugin, and in the skills you cloned into `~/.claude/skills/`, then updates the ones you pick. A plugin name limits the check to plugins whose name contains it. Nothing is updated or removed until you pick it.
 
-An update leaves the old version's folder behind. Run the skill again in a new session and it offers to remove it.
+An update leaves the old version's folder behind. Run the skill again in a new session, or after `/reload-plugins`, and it offers to remove it.
 
 ## Uninstall
 

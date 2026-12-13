@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1 - 2026-12-13
+
+- `update` gives the reload advice once. If you keep going or say you reloaded, it takes your word for it instead of telling you to restart again.
+- Old version folders can be removed after `/reload-plugins`, not only in a new session.
+
 ## 2.1.0 - 2026-12-13
 
 - `commands` now lists the commands built into Claude Code, such as `/doctor`, `/clear` and `/model`, read from the Claude Code docs. Without internet it lists the rest and says so.
