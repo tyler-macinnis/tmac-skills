@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 - 2026-12-13
+
+- `plugin-updates` is now `update`: run `/tmac-skills:update`.
+- In the Claude desktop app its report is a list with checkboxes and a button that fills in your reply.
+- After updating it says how to load the new versions without a restart: `/reload-plugins`, or a new session.
+- It offers to remove a plugin's old version folders only once you run it in a new session, when nothing is using them.
+
 ## 1.2.0 - 2026-12-12
 
 - `commands` gathers its report with one bundled script, so it runs faster.

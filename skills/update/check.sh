@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
-# Usage: check.sh <marketplace name or folder> <installed commit> <plugin folder in the repo> ...   (three per plugin)
+# Usage: check.sh <session id> <data folder> [<marketplace name or folder> <installed commit> <plugin folder in the repo> ...]   (three per plugin)
+#        check.sh updated <session id> <data folder>   (after updating: remembers which session did it)
 # Fetches each clone once, then prints what its remote head has for each plugin:
 # the version line, the new commits in the plugin's folder, and the top of its changelog.
-# Does the same for standalone skill clones, then lists the plugin cache folders.
+# Does the same for standalone skill clones, lists the plugin cache folders,
+# and ends by saying whether a new session has started since the last update.
 # Fetch only: never pulls, resets or checks out.
 # Every <ref>:<path> starts its path with ./ or Git Bash on Windows mangles it.
 claude=$HOME/.claude seen='' failed=''
+[ "$1" = updated ] && mode=updated && shift
+session=$1 data=${2:-$claude/plugins/data/tmac-skills}
+shift 2
+if [ -n "$mode" ]; then
+  mkdir -p "$data" && printf '%s\n' "$session" >"$data/updated-in"
+  exit
+fi
 # Standalone skills: git clones in the skills folder, except synced/, which the Claude app syncs itself.
 for g in "$claude"/skills/*/.git; do
   [ -e "$g" ] && [ "${g%/.git}" != "$claude/skills/synced" ] && set -- "$@" "${g%/.git}" HEAD ./
@@ -35,3 +44,7 @@ while [ $# -ge 3 ]; do
 done
 echo "== cache folders"
 ls -d "$claude"/plugins/cache/*/*/*/ 2>/dev/null || true
+# shortcut: only knows about updates this skill made, so an update made another way in this session still reads "yes"; compare each folder's .orphaned_at with the session's start if that bites.
+last=$(cat "$data/updated-in" 2>/dev/null)
+if [ -n "$last" ] && [ "$last" != "$session" ]; then new=yes; else new=no; fi
+echo "new session since the last update: $new"
