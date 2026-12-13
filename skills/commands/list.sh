@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: list.sh "<filter>" [full]   (run from the project folder; an empty filter lists everything)
-# Prints every skill and command file Claude Code loads here as the report's data, one group per line:
+# Prints every skill and command file Claude Code loads here, then the built-in commands from the
+# Claude Code docs, as the report's data, one group per line:
 #   ["group","/prefix:",[["name","argument-hint",you_only],...]],
 # With full, each entry ends with its description. The filter matches descriptions either way.
 # you_only is 1 when the model can't start it: disable-model-invocation, or a command with no frontmatter.
@@ -102,3 +103,26 @@ for id in $enabled; do
   done
   group "${id%@*}" "/${id%@*}:" "${f[@]}"
 done
+
+# Built-in commands ship inside Claude Code, not as files, so read the table in its docs.
+# shortcut: the docs list the latest version's commands, some of which this version or account lacks; read them from the binary if Claude Code ever exposes a list.
+docs=$(curl -sfL -m 10 https://code.claude.com/docs/en/commands.md 2>/dev/null) ||
+  echo "built-in commands unavailable: could not read the Claude Code docs" >&2
+printf '%s\n' "$docs" | awk -v filter="$filter" -v full="$full" '
+  /^\| `\// {
+    line = $0; gsub(/\\\|/, "\001", line)   # an escaped pipe inside a cell
+    split(line, c, "|")
+    cmd = c[2]; gsub(/^[ \t]*`\/|`[ \t]*$/, "", cmd)
+    i = index(cmd, " "); name = i ? substr(cmd, 1, i - 1) : cmd; hint = i ? substr(cmd, i + 1) : ""
+    desc = c[3]; sub(/^[ \t]*\*\*[^*]*\*\*[ \t]*/, "", desc)   # a lead-in such as **[Skill](...).**
+    while (match(desc, /\[[^]]*\]\([^)]*\)/)) { t = substr(desc, RSTART + 1, RLENGTH); sub(/\]\(.*/, "", t); desc = substr(desc, 1, RSTART - 1) t substr(desc, RSTART + RLENGTH) }
+    gsub(/[`*]/, "", desc); gsub(/^[ \t]+|[ \t]+$/, "", desc); gsub(/\001/, "|", desc); gsub(/\001/, "|", hint)
+    if (filter != "" && !index(tolower("/" name " " desc), tolower(filter))) next
+    i = index(desc, ". "); if (i) desc = substr(desc, 1, i)
+    if (length(desc) > 110) desc = substr(desc, 1, 109) "..."
+    gsub(/[\\"]/, "\\\\&", hint); gsub(/[\\"]/, "\\\\&", desc)
+    if (name in seen) next; seen[name] = 1
+    out = out (out == "" ? "" : ",") "[\"" name "\",\"" hint "\",0" (full == "full" ? ",\"" desc "\"" : "") "]"
+  }
+  END { if (out != "") print "[\"Built into Claude Code\",\"/\",[" out "]]," }
+'

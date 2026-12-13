@@ -20,7 +20,7 @@ bash "${CLAUDE_SKILL_DIR}/list.sh" ""
 bash "${CLAUDE_SKILL_DIR}/list.sh" "review" full
 ```
 
-It reads every skill and command file Claude Code loads here, including the ones hidden from you, and prints one line per group, already sorted and in order:
+It reads every skill and command file Claude Code loads here, including the ones hidden from you, then the built-in commands (such as `/doctor`) from the Claude Code docs, and prints one line per group, already sorted and in order:
 
 ```text
 ["group","/prefix:",[["name","argument-hint",you_only],...]],
@@ -31,15 +31,13 @@ With `full`, each entry has a fourth item: its description.
 Use its lines as they are: don't reword or check them. Add only the skills in your own context that it did not print, in the same form: `you_only` 1 if the description says only the user can start it, the same filter applied, and with `full` a description of at most 12 words:
 
 - `anthropic-skills:*` ones go in **From your Claude account** (prefix `/anthropic-skills:`), which comes after **This project** and **User** and before the plugins.
-- the rest, which come from no file, are the last group: **Built into Claude Code** (prefix `/`).
-
-Leave out built-in app commands such as `/clear` or `/model`.
+- the rest, which come from no file, go at the end of the last group, **Built into Claude Code** (prefix `/`), which you start if the script printed none.
 
 ## Report
 
 The report is the inventory alone: don't explain where you placed entries or why.
 
-- **With the inline widget tool** (`show_widget`): call it with the template below, `__DATA__` replaced by the group lines. The template already follows the widget guidelines, so skip `read_me` unless `show_widget` refuses without it. Under it in chat, write only a summary line (the total and the count per group) and a note that typing `/` shows the built-in app commands.
+- **With the inline widget tool** (`show_widget`): call it with the template below, `__DATA__` replaced by the group lines. The template already follows the widget guidelines, so skip `read_me` unless `show_widget` refuses without it. Under it in chat, write only a summary line (the total and the count per group) and a note that the built-in commands come from the docs for the latest Claude Code, so a few may not be available here; if the script said it could not read the docs, the note says that instead and that typing `/` shows them.
 - **Otherwise**, in Markdown: the summary line, one `##` heading per group, then the note. A command is its prefix and name (`/superpowers:brainstorming`). Without `full`, each group is one line of comma-separated commands, "(you only)" after the `you_only` ones. With `full`, it is a table of Command, Arguments and What it does, "(you only)" ending that last column.
 
 ```html

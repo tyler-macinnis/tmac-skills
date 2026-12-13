@@ -16,7 +16,7 @@ You type both yourself: Claude doesn't start either on its own.
 /plugin install tmac-skills@tyler-macinnis
 ```
 
-Then run `/reload-plugins`, or start a new session. Both skills need git and bash. On Windows, Git for Windows provides both.
+Then run `/reload-plugins`, or start a new session. Both skills need git and bash, and `commands` needs internet for the built-in commands. On Windows, Git for Windows provides both.
 
 ## commands
 
@@ -26,7 +26,7 @@ Then run `/reload-plugins`, or start a new session. Both skills need git and bas
 /tmac-skills:commands full review
 ```
 
-Lists every command and skill you can run, grouped by where it comes from. A filter keeps only the entries whose name or description contains it. `full` adds what each one does. It changes nothing.
+Lists every command and skill you can run, grouped by where it comes from, including the commands built into Claude Code, which it reads from the Claude Code docs. A filter keeps only the entries whose name or description contains it. `full` adds what each one does. It changes nothing.
 
 ## update
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0 - 2026-12-13
+
+- `commands` now lists the commands built into Claude Code, such as `/doctor`, `/clear` and `/model`, read from the Claude Code docs. Without internet it lists the rest and says so.
+
 ## 2.0.0 - 2026-12-13
 
 - `plugin-updates` is now `update`: run `/tmac-skills:update`.
