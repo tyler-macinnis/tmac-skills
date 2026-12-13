@@ -4,10 +4,11 @@ My Claude Code skills, as an installable plugin.
 
 | Skill | Arguments | What it does |
 | --- | --- | --- |
+| [`/tmac-skills:cleanup`](#cleanup) | `[days to keep]` | Finds old Claude desktop app sessions with no value left and deletes the ones you pick |
 | [`/tmac-skills:commands`](#commands) | `[full] [filter]` | Lists every slash command and skill you can run in the session |
 | [`/tmac-skills:update`](#update) | `[plugin name]` | Checks installed plugins and skills for updates, updates the ones you pick and clears out old versions |
 
-You type both yourself: Claude doesn't start either on its own.
+You type each one yourself: Claude doesn't start them on its own.
 
 ## Install
 
@@ -16,7 +17,16 @@ You type both yourself: Claude doesn't start either on its own.
 /plugin install tmac-skills@tyler-macinnis
 ```
 
-Then run `/reload-plugins`, or start a new session. Both skills need git and bash, and `commands` needs internet for the built-in commands. On Windows, Git for Windows provides both.
+Then run `/reload-plugins`, or start a new session. `commands` and `update` need git and bash, and `commands` needs internet for the built-in commands. On Windows, Git for Windows provides both. `cleanup` only works in the Claude desktop app's Code tab.
+
+## cleanup
+
+```text
+/tmac-skills:cleanup
+/tmac-skills:cleanup 7
+```
+
+Sorts your Claude desktop app sessions into two tiers. Tier 1 is side chats, repeat runs of the same chore, junk titles and quick one-offs in scratch folders. Tier 2 is finished work older than the days you keep (3 by default). It keeps open, pinned, recent and personal sessions. You pick a tier, or archive both instead, and the app asks you to approve each batch before anything is deleted. Deleted sessions can't be recovered.
 
 ## commands
 

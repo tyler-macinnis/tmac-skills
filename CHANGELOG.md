@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0 - 2026-12-13
+
+- New `cleanup` skill: finds old Claude desktop app sessions with no value left (side chats, repeat chores, junk titles, scratch one-offs, then old finished work) and deletes or archives the tier you pick.
+
 ## 2.1.1 - 2026-12-13
 
 - `update` gives the reload advice once. If you keep going or say you reloaded, it takes your word for it instead of telling you to restart again.
