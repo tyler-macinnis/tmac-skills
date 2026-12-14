@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0 - 2026-12-14
+
+- The `update` widget has a Select all button. Once everything is ticked it turns into Clear all.
+
 ## 2.2.0 - 2026-12-13
 
 - New `cleanup` skill: finds old Claude desktop app sessions with no value left (side chats, repeat chores, junk titles, scratch one-offs, then old finished work) and deletes or archives the tier you pick.

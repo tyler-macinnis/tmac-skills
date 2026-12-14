@@ -57,6 +57,7 @@ If the script said `no` and there are old cache folders, add one line under the 
 <h2 class="sr-only">Installed plugins and skills, with the update available for each</h2>
 <div id="g"></div>
 <div id="a" style="display:flex;align-items:center;gap:12px;margin-top:12px">
+<button id="s">Select all</button>
 <button id="b">Apply selected ↗</button>
 <span id="e" role="alert" style="font-size:13px;color:var(--text-danger)"></span>
 </div>
@@ -69,7 +70,7 @@ D.forEach(([name,from,to,status,what])=>{
  const can=status in P&&status!='failed';
  const r=el(can?'label':'div','display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-top:0.5px solid var(--border)'+(can?';cursor:pointer':''));
  const c=el(can?'input':'span');
- if(can){c.type='checkbox';c.checked=status=='update';c.k=status=='leftover'?'Remove':'Update';c.n=name;c.onchange=()=>e.textContent='';boxes.push(c)}
+ if(can){c.type='checkbox';c.checked=status=='update';c.k=status=='leftover'?'Remove':'Update';c.n=name;c.onchange=()=>{e.textContent='';sync()};boxes.push(c)}
  const m=el('div','word-break:break-word'),h=el('div','font-size:14px');
  h.append(el('span','font-family:var(--font-mono);font-weight:500',name),el('span','color:var(--text-secondary);margin-left:8px',to?from+(to[0]=='+'?' ':' → ')+to:from));
  m.append(h);if(what)m.append(el('div','font-size:13px;color:var(--text-secondary)',what));
@@ -77,6 +78,9 @@ D.forEach(([name,from,to,status,what])=>{
  r.append(c,m,el('span','font-size:12px;white-space:nowrap;color:var(--text-'+(p&&p!='neutral'?p:'secondary')+')'+(p?';padding:2px 8px;border-radius:var(--radius);background:var(--bg-'+p+')':''),status));
  g.append(r)});
 if(!boxes.length)document.getElementById('a').style.display='none';
+const s=document.getElementById('s'),sync=()=>s.textContent=boxes.every(c=>c.checked)?'Clear all':'Select all';
+s.onclick=()=>{const v=!boxes.every(c=>c.checked);boxes.forEach(c=>c.checked=v);e.textContent='';sync()};
+sync();
 document.getElementById('b').onclick=()=>{
  const t=['Update','Remove'].map(k=>[k,boxes.filter(c=>c.checked&&c.k==k).map(c=>c.n)]).filter(x=>x[1].length).map(x=>x[0]+' '+x[1].join(', ')).join('. ');
  if(!t){e.textContent='Pick at least one first';return}
