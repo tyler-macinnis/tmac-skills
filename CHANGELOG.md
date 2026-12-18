@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0 - 2026-12-18
+
+- Removed the `dictionary` skill. Your `~/dictionary.md` stays where it is; delete it, and any `@~/dictionary.md` line in `~/.claude/CLAUDE.md`, if you no longer want them.
+
 ## 2.4.0 - 2026-12-17
 
 - New `dictionary` skill: keeps `~/dictionary.md`, a dictionary that goes both ways. My words holds what you mean by your own shorthand, which Claude reads in every session once you add `@~/dictionary.md` to `~/.claude/CLAUDE.md`. Words to know holds the precise names for things you described in a roundabout way, so you can use them. Claude adds to it on its own at the end of a task and when you ask what something is called. You can also run it with a word or a description.
