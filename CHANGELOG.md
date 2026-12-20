@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0 - 2026-12-19
+
+- New `ask-local` skill: Claude hands jobs that need a lot of reading for a short answer, such as summarizing a large log, to a local LLM on any OpenAI-compatible server (llama.cpp, Ollama, LM Studio, vLLM). The files go straight from disk to the model, and only its answer reaches Claude, which saves Claude's tokens. Claude finds the server and model itself when there is only one, and asks otherwise. Needs Python 3.
+
 ## 3.0.0 - 2026-12-18
 
 - Removed the `dictionary` skill. Your `~/dictionary.md` stays where it is; delete it, and any `@~/dictionary.md` line in `~/.claude/CLAUDE.md`, if you no longer want them.
