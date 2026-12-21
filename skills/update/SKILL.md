@@ -36,7 +36,7 @@ Each plugin's status:
 Also find leftovers:
 
 - marketplaces that no installed plugin comes from
-- cache folders in the script's list that are no installed plugin's `installPath`, but only when the script's last line says `yes`, or I've said I reloaded or restarted since the last update. Otherwise this session may still load from them: they are not leftovers yet.
+- cache folders in the script's list that are no installed plugin's `installPath`, but only when the script's last line says `yes`, or I've said I reloaded or restarted since the last update, or I'm carrying on in this session after an update, which counts as having reloaded. Otherwise this session may still load from them: they are not leftovers yet.
 
 ## 2. Report
 
@@ -48,9 +48,9 @@ Otherwise the report has one row per plugin, standalone skill and leftover, in t
 - A leftover's name is the marketplace name, or the cache folder as `<marketplace>/<plugin>/<version>`. Its installed and available are empty, and what changed says which of the two it is.
 - What changed summarizes from the commits and notes, in plain words, what a user would notice: new skills or commands, behavior changes, fixes. Skip CI, tests, translations and chores unless they're all there is. Call out anything breaking, removed or renamed, and any new hook, since hooks run on every session.
 
-If the script said `no` and there are old cache folders, add one line under the report: how many there are, that I can remove them by running this again in a new session or after `/reload-plugins`, and that Claude Code deletes them itself 14 days after an update.
+If there are old cache folders that are not leftovers yet, add one line under the report: how many there are, that I can remove them by running this again in a new session or after `/reload-plugins` and saying that I restarted or reloaded, and that Claude Code deletes them itself 14 days after an update.
 
-- **With the inline widget tool** (`show_widget`): call it with the template below, `__DATA__` replaced by the rows as `["name","installed","available","status","what changed"],`. The template already follows the widget guidelines, so skip `read_me` unless `show_widget` refuses without it. Under it in chat, write only a one-line count per status. Then stop and wait: the widget's button fills in my reply, as `Update a, b. Remove c`.
+- **With the inline widget tool** (`show_widget`): call it with the template below, `__DATA__` replaced by the rows as `["name","installed","available","status","what changed"],`. The template already follows the widget guidelines, so skip `read_me` unless `show_widget` refuses without it. Under it in chat, write only a one-line count per status, and the old-folders line above when it applies. Then stop and wait: the widget's button fills in my reply, as `Update a, b. Remove c`.
 - **Otherwise**, a Markdown table of Plugin, Installed, Available and What changed, the available version in bold on `update` rows, with leftovers and failed fetches as a line each under it. Then ask me with the question tool what to update: multi-select, one option per plugin or standalone skill with something new, plus "None", split across questions when they don't fit in one. Ask which leftovers to remove as a separate question, after the updates are done, naming each folder or marketplace.
 
 ```html

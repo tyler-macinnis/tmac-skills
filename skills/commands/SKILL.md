@@ -28,7 +28,7 @@ It reads every skill and command file Claude Code loads here, including the ones
 
 With `full`, each entry has a fourth item: its description.
 
-Use its lines as they are: don't reword or check them. Add only the skills in your own context that it did not print, in the same form: `you_only` 1 if the description says only the user can start it, the same filter applied, and with `full` a description of at most 12 words:
+Use its lines as they are: don't reword or check them. Add only the skills in your own context that it did not print, in the same form: `you_only` 1 if the description says only the user can start it, the same filter applied, and with `full` the first sentence of its description, shortened to about the length of the ones the script prints:
 
 - `anthropic-skills:*` ones go in **From your Claude account** (prefix `/anthropic-skills:`), which comes after **This project** and **User** and before the plugins.
 - the rest, which come from no file, go at the end of the last group, **Built into Claude Code** (prefix `/`), which you start if the script printed none.

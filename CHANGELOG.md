@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.1 - 2026-12-21
+
+- `cleanup` says that Tier 1 ignores the days to keep, and how many of its sessions are recent, before you choose.
+- `update` offers to remove old version folders when you carry on in the same session after an update. It takes that to mean you ran `/reload-plugins`.
+- `cleanup` says what archiving can lose, and names the right sessions when a delete archives others.
+- `update` says how to get old version folders removed when it has no record of an earlier update, and mentions them in the desktop app too.
+- `commands full` describes the skills it adds itself in the same way as the rest.
+
 ## 4.0.0 - 2026-12-20
 
 - Removed the `ask-local` skill.

@@ -11,7 +11,7 @@ Find my old Claude Code sessions that no longer have any value and delete the on
 
 This needs the Claude desktop app's session tools (`list_sessions`, `delete_session`, `archive_session`). Without them, say the skill only works in the desktop app's Code tab and stop.
 
-Days to keep: "$ARGUMENTS". Empty means 3. Recent means last active within that many days.
+Days to keep: "$ARGUMENTS". Empty means 3. Recent means last active within that many days. It limits only Tier 2: Tier 1 ignores age.
 
 ## 1. List
 
@@ -22,7 +22,7 @@ Call `list_sessions` with `include_archived: true` and `limit: 500`. If the resu
 Put every session in exactly one group, checking them in this order:
 
 1. **Keep**: `live` is true, `pinned`, a `state` of `working` or `needs_input`, an open pull request, or personal (job search, resume, interview prep, travel, gifts, money, health). This session is never in the list.
-2. **Tier 1, no value**:
+2. **Tier 1, no value**, whatever its age:
    - side chats (`sideChat`)
    - repeat runs of the same skill or chore: the same or nearly the same title three or more times, such as plugin updates, command lists or memory cleanup
    - junk titles: "New session", "Side chat", or a word or two that says nothing
@@ -34,11 +34,11 @@ Judge from the title and folder only. Don't open transcripts.
 
 ## 3. Ask
 
-Ask me with the question tool, in one question: how many sessions there are, the count in each tier with a few example titles, Tier 2 broken down by folder, and what is kept. Options:
+Ask me with the question tool, in one question: how many sessions there are, the count in each tier with a few example titles, how many of Tier 1 are recent, Tier 2 broken down by folder, and what is kept. Options:
 
 - **Tier 1 only** (recommended)
 - **Tier 1 + Tier 2**
-- **Archive instead**: archive both tiers, which can be undone
+- **Archive instead**: archive both tiers. A session can be reopened, but its worktree is cleaned up: uncommitted changes stay about 30 days, and files Git ignores can be deleted for good
 
 If both tiers are empty, say so in one line and stop.
 
@@ -50,4 +50,4 @@ For **Archive instead**, call `archive_session` for each one.
 
 ## 5. Report
 
-Say how many were deleted or archived, how many are left, and list anything skipped with its reason. Name any session the app archived as a side effect (deleting a side chat can archive its parent), so I can bring it back from the Archived list.
+Say how many were deleted or archived, how many are left, and list anything skipped with its reason. Name any session the app archived as a side effect (deleting a session archives its side sessions), so I can bring it back from the Archived list.

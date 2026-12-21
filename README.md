@@ -24,7 +24,7 @@ Then run `/reload-plugins`, or start a new session. `commands` and `update` need
 /tmac-skills:cleanup 7
 ```
 
-Sorts your Claude desktop app sessions into two tiers. Tier 1 is side chats, repeat runs of the same chore, junk titles and quick one-offs in scratch folders. Tier 2 is finished work older than the days you keep (3 by default). It keeps open, pinned, recent and personal sessions. You pick a tier, or archive both instead, and the app asks you to approve each batch before anything is deleted. Deleted sessions can't be recovered.
+Sorts your Claude desktop app sessions into two tiers. Tier 1, whatever its age, is side chats, repeat runs of the same chore, junk titles and quick one-offs in scratch folders. Tier 2 is finished work older than the days you keep (3 by default). It keeps open, pinned and personal sessions, and recent ones that aren't in Tier 1. You pick a tier, or archive both instead, and the app asks you to approve each batch before anything is deleted. Deleted sessions can't be recovered.
 
 ## commands
 
